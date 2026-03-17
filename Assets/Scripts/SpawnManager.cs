@@ -12,7 +12,10 @@ public class SpawnManager : MonoBehaviour
     bool spawning = false;
     int spawnedThisWave = 0;
 
-    float offsetRange = 3.5f;
+    [SerializeField] float offsetRange = 5.5f;
+
+    float zRange = 13f;
+    float xRange = 24f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -55,9 +58,19 @@ public class SpawnManager : MonoBehaviour
         int randomSpawnIndex = Random.Range(0, spawnPoints.Length);
         Vector3 basePos = spawnPoints[randomSpawnIndex].position;
 
-        float offsetX = Random.Range(-offsetRange, offsetRange);
-        float offsetZ = Random.Range(-offsetRange, offsetRange);
+        if (randomSpawnIndex <= 1)
+        {
+            float offsetX = Random.Range(-offsetRange, offsetRange);
+            return new Vector3(basePos.x + offsetX, basePos.y, basePos.z);
+                    }
+        else
+        {
 
-        return new Vector3(basePos.x + offsetX, basePos.y, basePos.z + offsetZ);
+            float offsetZ = Random.Range(-offsetRange, offsetRange);
+            return new Vector3(basePos.x, basePos.y, basePos.z + offsetZ);
+
+        }
+
+
     }
 }
